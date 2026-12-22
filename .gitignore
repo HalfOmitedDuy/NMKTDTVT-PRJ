@@ -1,0 +1,29 @@
+/demo_breadboard.html
+/Nhập môn Kỹ thuật điện tử viễn thông (6).pdf
+/WIP
+
+# KiCad local history, locks, backups, and local UI state
+.history/
+_restore_backup_*/
+*.bak_*
+*.lck
+*-backups/
+_autosave-*
+fp-info-cache
+*.kicad_prl
+
+# Office temp lock files
+~$*.xlsx
+
+# KiCad local history, locks, backups, and local UI state
+.history/
+_restore_backup_*/
+*.bak_*
+*.lck
+*-backups/
+_autosave-*
+fp-info-cache
+*.kicad_prl
+
+# Office temp lock files
+~$*.xlsx
