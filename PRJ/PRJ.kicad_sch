@@ -7,8 +7,8 @@
 	(title_block
 		(title "SMART LAMP - NHÓM 5 (NMKTDT-VT 2026.1)")
 		(date "2026-12-23")
-		(rev "v2")
-		(comment 1 "USB 5V / Relay SRD-05VDC-SL-C + S8050 + 1N4007 / I2C Pull-up 1.5k")
+		(rev "v2.1")
+		(comment 1 "Demo 5V/3.3V (No 220V) / Relay SRD-05VDC-SL-C + S8050 + 1N4007 / I2C 1.5k")
 	)
 	(lib_symbols
 		(symbol "Connector:Screw_Terminal_01x02"
@@ -4609,19 +4609,6 @@
 			(embedded_fonts no)
 		)
 	)
-	(rectangle
-		(start 185.42 105.41)
-		(end 266.7 139.7)
-		(stroke
-			(width 0.2032)
-			(type dash)
-			(color 200 0 0 1)
-		)
-		(fill
-			(type none)
-		)
-		(uuid "d1a00000-0000-4000-8000-000000000003")
-	)
 	(text "K1: NGUỒN USB (LAPTOP 5V → 3.3V)"
 		(exclude_from_sim no)
 		(at 33.02 30.988 0)
@@ -4646,9 +4633,9 @@
 		)
 		(uuid "a1b2c3d4-0001-4000-8000-000000000001")
 	)
-	(text "Lưu ý: LA1 chỉ minh họa tải.\nTải đèn 220V ngoài nối vào J3."
+	(text "Tải demo 3.3V (không dùng 220VAC):\nR7 + D3 kiểm chứng đóng/ngắt\ntiếp điểm COM–NO."
 		(exclude_from_sim no)
-		(at 234.27 145.34 0)
+		(at 233.68 152.4 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4660,7 +4647,7 @@
 	)
 	(text "K5: RELAY + DRIVER \n(S8050 + 1N4007)"
 		(exclude_from_sim no)
-		(at 160.02 101.6 0)
+		(at 160.02 107.5709 0)
 		(effects
 			(font
 				(size 1.5 1.5)
@@ -4730,30 +4717,6 @@
 		)
 		(uuid "a1b2c3d4-0002-4000-8000-000000000002")
 	)
-	(text "VÙNG 220 VAC\nCÁCH LY 1500 VAC"
-		(exclude_from_sim no)
-		(at 265.176 117.094 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(bold yes)
-				(color 200 0 0 1)
-			)
-			(justify right bottom)
-		)
-		(uuid "d1a00000-0000-4000-8000-000000000004")
-	)
-	(text "Đèn 220V\n(10-50W)"
-		(exclude_from_sim no)
-		(at 261.366 124.46 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "f4337810-9827-4a84-b1db-9dcf207d8680")
-	)
 	(text "K2: MCU \n(ESP32-DevKitC 38 chân)"
 		(exclude_from_sim no)
 		(at 33.02 69.4709 0)
@@ -4791,22 +4754,10 @@
 		(uuid "68a46964-79fc-4ea4-b921-81c294acf4ce")
 	)
 	(junction
-		(at 233.68 133.35)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "abd9daba-c32b-45a4-8bfe-039375e51b57")
-	)
-	(junction
 		(at 195.58 81.28)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "ebe2f307-efea-4049-b241-bb85ed0a5b9d")
-	)
-	(junction
-		(at 233.68 135.89)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "ff430007-e9a8-4b7b-b5b0-c4b2f7bfad57")
 	)
 	(no_connect
 		(at 34.29 100.33)
@@ -4926,16 +4877,6 @@
 	)
 	(wire
 		(pts
-			(xy 229.87 135.89) (xy 233.68 135.89)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "02ac5de0-c2c3-447b-a95a-fe1bdb48e9b2")
-	)
-	(wire
-		(pts
 			(xy 160.02 90.17) (xy 184.15 90.17)
 		)
 		(stroke
@@ -4943,16 +4884,6 @@
 			(type default)
 		)
 		(uuid "08c507ee-116b-424e-ab21-6a4bf9628572")
-	)
-	(wire
-		(pts
-			(xy 233.68 133.35) (xy 233.68 127)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1b952e7b-d009-47af-b40b-40d779011602")
 	)
 	(wire
 		(pts
@@ -4973,16 +4904,6 @@
 			(type default)
 		)
 		(uuid "22a66960-91fe-4edb-b54b-54efd0f71024")
-	)
-	(wire
-		(pts
-			(xy 233.68 127) (xy 243.84 127)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "234f4879-1543-488d-a50e-d77751a75e40")
 	)
 	(wire
 		(pts
@@ -5086,16 +5007,6 @@
 	)
 	(wire
 		(pts
-			(xy 233.68 135.89) (xy 233.68 138.43)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "66eacb89-4830-49fc-9fe0-d6bc7830cccc")
-	)
-	(wire
-		(pts
 			(xy 245.11 45.72) (xy 245.11 48.26)
 		)
 		(stroke
@@ -5166,16 +5077,6 @@
 	)
 	(wire
 		(pts
-			(xy 191.77 130.81) (xy 205.74 130.81)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7a42fe16-b90c-4633-8efc-301aad0c7499")
-	)
-	(wire
-		(pts
 			(xy 175.26 129.54) (xy 175.26 135.89)
 		)
 		(stroke
@@ -5193,26 +5094,6 @@
 			(type default)
 		)
 		(uuid "937a4d4b-2531-43ea-bd21-0d5a0d74f362")
-	)
-	(wire
-		(pts
-			(xy 254 127) (xy 264.16 127)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "93fc9e58-1114-4516-a30a-2fe966fdbbf4")
-	)
-	(wire
-		(pts
-			(xy 264.16 127) (xy 264.16 138.43)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "99e900e9-8dd2-464f-874a-99814dd552e1")
 	)
 	(wire
 		(pts
@@ -5256,26 +5137,6 @@
 	)
 	(wire
 		(pts
-			(xy 191.77 130.81) (xy 191.77 129.54)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "af0867c6-8f4e-452b-93f6-e82f61eb0521")
-	)
-	(wire
-		(pts
-			(xy 191.77 115.57) (xy 191.77 121.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c55da6c6-15d1-4670-bf1a-5a6a1902198e")
-	)
-	(wire
-		(pts
 			(xy 175.26 115.57) (xy 175.26 121.92)
 		)
 		(stroke
@@ -5283,16 +5144,6 @@
 			(type default)
 		)
 		(uuid "ce6f3fd7-ac59-43de-a60f-e5734a993a06")
-	)
-	(wire
-		(pts
-			(xy 229.87 115.57) (xy 229.87 135.89)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cee9fa74-4c74-412b-b72a-59fab10b8eec")
 	)
 	(wire
 		(pts
@@ -5376,16 +5227,6 @@
 	)
 	(wire
 		(pts
-			(xy 233.68 138.43) (xy 264.16 138.43)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fa619bbb-99c8-4450-a27f-5e1e25539003")
-	)
-	(wire
-		(pts
 			(xy 160.02 81.28) (xy 210.82 81.28)
 		)
 		(stroke
@@ -5393,16 +5234,6 @@
 			(type default)
 		)
 		(uuid "fa619bbb-99c8-4450-a27f-5e1e25539003")
-	)
-	(wire
-		(pts
-			(xy 220.98 133.35) (xy 233.68 133.35)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fdb3d4db-3900-43ed-9da2-4b5c51dbcb33")
 	)
 	(label "I2C_SCL"
 		(at 130.81 105.41 180)
@@ -5544,16 +5375,6 @@
 		)
 		(uuid "88528b04-37be-4a20-9940-6007559c6f1e")
 	)
-	(label "AC-N"
-		(at 229.87 115.57 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "8d20dd99-47f7-4c49-a03f-20d20aa50b0f")
-	)
 	(label "GPIO26_RELAY"
 		(at 175.26 115.57 180)
 		(effects
@@ -5694,85 +5515,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:Fuse")
-		(at 191.77 125.73 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "0d8c0f3c-c292-49f6-ae61-55fa96734f98")
-		(property "Reference" "F2"
-			(at 194.818 124.714 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "3A/250V"
-			(at 197.866 127 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Fuse:Fuseholder_Clip-6.3x32mm_Littelfuse_102_122_Inline_P34.21x7.62mm_D1.98mm_Horizontal"
-			(at 193.548 125.73 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 191.77 125.73 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Fuse"
-			(at 191.77 125.73 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "0f86fa53-28e1-4f61-8ac0-14e4506e43a0")
-		)
-		(pin "1"
-			(uuid "73a9ede5-49a4-4288-9cf6-bcf6098a40a1")
-		)
-		(instances
-			(project "PRJ"
-				(path "/26b8c7e2-45ad-43bf-b8ac-94466d479064"
-					(reference "F2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:LED")
 		(at 215.9 90.17 180)
 		(unit 1)
@@ -5846,88 +5588,6 @@
 			(project "PRJ"
 				(path "/26b8c7e2-45ad-43bf-b8ac-94466d479064"
 					(reference "D1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:Screw_Terminal_01x02")
-		(at 238.76 133.35 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "33d941e0-13ba-447d-8eda-608df70e11e4")
-		(property "Reference" "J3"
-			(at 241.3 133.3499 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "AC_OUT (KF301)"
-			(at 241.3 135.8899 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TerminalBlock_CUI:TerminalBlock_CUI_TB007-508-02_1x02_P5.08mm_Horizontal"
-			(at 238.76 133.35 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 238.76 133.35 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Generic screw terminal, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 238.76 133.35 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "19012ef2-38ac-481d-b03b-2e06a9d4e269")
-		)
-		(pin "1"
-			(uuid "d648f227-2632-4dcb-a85b-db32db774367")
-		)
-		(instances
-			(project "PRJ"
-				(path "/26b8c7e2-45ad-43bf-b8ac-94466d479064"
-					(reference "J3")
 					(unit 1)
 				)
 			)
@@ -6533,86 +6193,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:Lamp")
-		(at 248.92 127 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "eaa9f41b-8f3f-4284-a529-0df040711140")
-		(property "Reference" "LA1"
-			(at 244.094 125.73 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "Den 220V (10-50W)"
-			(at 261.874 124.206 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 246.38 127 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 246.38 127 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Lamp"
-			(at 248.92 127 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "ceb02857-3191-4afe-a3c9-0445d00ddf7a")
-		)
-		(pin "1"
-			(uuid "2377e189-abd2-4f94-a7c2-3b96f2049ddf")
-		)
-		(instances
-			(project "PRJ"
-				(path "/26b8c7e2-45ad-43bf-b8ac-94466d479064"
-					(reference "LA1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Relay:SANYOU_SRD_Form_C")
 		(at 213.36 138.43 90)
 		(unit 1)
@@ -7024,83 +6604,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:Screw_Terminal_01x02")
-		(at 210.82 111.76 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "063957cc-334a-4a9f-870a-17c80e4f65a5")
-		(property "Reference" "J2"
-			(at 213.5 112.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				) (justify left))
-		)
-		(property "Value" "AC_IN (KF301)"
-			(at 213 118.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				) (justify left))
-		)
-		(property "Footprint" "TerminalBlock_CUI:TerminalBlock_CUI_TB007-508-02_1x02_P5.08mm_Horizontal"
-			(at 210.82 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 210.82 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Generic screw terminal, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 210.82 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "57397e9c-0c96-45e3-ac0d-0dd6ae2ab739")
-		)
-		(pin "2"
-			(uuid "052fcb97-61a6-4c13-a15c-3bc8c254f20f")
-		)
-		(instances
-			(project "PRJ"
-				(path "/26b8c7e2-45ad-43bf-b8ac-94466d479064"
-					(reference "J2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:PWR_FLAG")
 		(at 115.57 68.58 0)
 		(unit 1)
@@ -7334,76 +6837,6 @@
 	)
 	(wire
 		(pts
-			(xy 205.74 114.3) (xy 191.77 114.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e2a23c92-0778-4f19-a3aa-78bda2226008")
-	)
-	(wire
-		(pts
-			(xy 191.77 114.3) (xy 191.77 115.57)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "36275043-27c6-4113-98ad-e0f743c19048")
-	)
-	(wire
-		(pts
-			(xy 205.74 111.76) (xy 201.93 111.76)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a16d4191-f0a7-4573-9a70-17513e9fa214")
-	)
-	(wire
-		(pts
-			(xy 201.93 111.76) (xy 201.93 107.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e0369148-9e05-4667-99ae-94cb142f813a")
-	)
-	(wire
-		(pts
-			(xy 201.93 107.95) (xy 229.87 107.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0062776b-38e1-4e84-a2f7-70feac879358")
-	)
-	(wire
-		(pts
-			(xy 229.87 107.95) (xy 229.87 115.57)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "38aba78c-e9ce-4d07-8e57-6ab8522284e4")
-	)
-	(label "AC-L"
-		(at 191.77 118.11 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "7dc7b697-19f8-40a8-beb6-7b450dd53913")
-	)
-	(wire
-		(pts
 			(xy 67.31 72.39) (xy 115.57 72.39)
 		)
 		(stroke
@@ -7561,6 +6994,224 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "d1493e94-f6cb-4b5a-b7ae-238127114cc7")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 233.68 133.35 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "abcc3548-ff0f-4535-a196-726b473ebecd")
+		(property "Reference" "R7"
+			(at 233.68 130.81 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "150R"
+			(at 233.68 136.5 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 233.68 135.128 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 233.68 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 233.68 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b2edae8e-bcdd-4049-8f20-191118002f16")
+		)
+		(pin "2"
+			(uuid "33c4d232-cafc-4d76-b511-c5a9614a81ad")
+		)
+		(instances
+			(project "PRJ"
+				(path "/26b8c7e2-45ad-43bf-b8ac-94466d479064"
+					(reference "R7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:LED")
+		(at 250.19 133.35 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a30ca11f-776f-486d-b287-0dad6cac28e5")
+		(property "Reference" "D3"
+			(at 250.19 130 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "LED tải demo"
+			(at 250.19 137 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "LED_THT:LED_D3.0mm"
+			(at 250.19 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 250.19 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 250.19 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7b925421-e7e3-455f-b071-9fefa92f7354")
+		)
+		(pin "2"
+			(uuid "77021f05-2ff1-4788-94f5-c49424fe3a84")
+		)
+		(instances
+			(project "PRJ"
+				(path "/26b8c7e2-45ad-43bf-b8ac-94466d479064"
+					(reference "D3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 193.04 130.81) (xy 205.74 130.81)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5e75c21d-081b-42fe-a18a-77a65e065276")
+	)
+	(wire
+		(pts
+			(xy 220.98 133.35) (xy 229.87 133.35)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "91cba9e1-1392-451b-89d1-8fdd65586e42")
+	)
+	(wire
+		(pts
+			(xy 237.49 133.35) (xy 246.38 133.35)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "32752d5b-a07a-4040-bd08-e56671a24954")
+	)
+	(wire
+		(pts
+			(xy 254 133.35) (xy 261.62 133.35)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7fa2451e-780f-4c2c-911c-53a1604ae90a")
+	)
+	(label "+3V3"
+		(at 193.04 130.81 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a66f275c-5cc0-4e7b-9333-5b72581d229a")
+	)
+	(label "GND"
+		(at 261.62 133.35 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3e72d9fb-a1da-4013-a975-42f81c5dc2b0")
 	)
 	(sheet_instances
 		(path "/"
